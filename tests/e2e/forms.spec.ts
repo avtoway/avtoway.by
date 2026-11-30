@@ -1,11 +1,20 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
+import { config } from "dotenv";
+
+config({ path: ".env.local" });
+config();
+
+const adminPassword = process.env.ADMIN_PASSWORD;
+if (!adminPassword) {
+  throw new Error("Для E2E задайте ADMIN_PASSWORD в .env.local — пароль не хранится в тестах.");
+}
 
 const prefix = `E2E-${Date.now()}`;
 const phone = "+375291234567";
 
 async function adminCookie(request: APIRequestContext): Promise<string> {
   const response = await request.post("/api/auth/login", {
-    data: { login: "admin", password: "admin123" },
+    data: { login: "admin", password: adminPassword },
   });
   // Не роняем уборку, если сработал rate limit или временно нет доступа.
   if (!response.ok()) return "";

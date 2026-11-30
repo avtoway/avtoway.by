@@ -51,7 +51,13 @@ async function main() {
     userId = admin.id;
     console.log("Admin user exists");
   } else {
-    const password = await bcrypt.hash("admin123", 10);
+    const adminPassword = process.env.ADMIN_PASSWORD;
+    if (!adminPassword || adminPassword.length < 10) {
+      throw new Error(
+        "ADMIN_PASSWORD не задан или короче 10 символов. Укажите пароль в .env перед первым seed.",
+      );
+    }
+    const password = await bcrypt.hash(adminPassword, 10);
     const user = await prisma.user.create({
       data: {
         login: "admin",
@@ -314,7 +320,7 @@ async function main() {
   await seedAutoPodbor(prisma);
 
   console.log("База данных готова");
-  console.log("  Логин: admin / admin123");
+  console.log("  Логин: admin (пароль из ADMIN_PASSWORD)");
   console.log("  Роли: Администратор, Редактор, Наблюдатель");
 }
 

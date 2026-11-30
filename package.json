@@ -2,6 +2,9 @@
   "name": "avtoway",
   "version": "1.0-beta",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/build.mjs",

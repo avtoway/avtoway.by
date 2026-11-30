@@ -10,7 +10,9 @@ import path from "node:path";
 const BASE = process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3001";
 const OUT = path.join(process.cwd(), "docs", "screenshots");
 const LOGIN = process.env.DOCS_LOGIN ?? "admin";
-const PASSWORD = process.env.DOCS_PASSWORD ?? "admin123";
+const PASSWORD = process.env.ADMIN_PASSWORD;
+if (!PASSWORD) throw new Error("Задайте ADMIN_PASSWORD в .env.local для скриншотов документации.");
+const DOCS_PASSWORD: string = PASSWORD;
 
 async function settle(page: Page, ms = 700) {
   await page.waitForLoadState("networkidle").catch(() => {});
@@ -51,7 +53,7 @@ async function main() {
 
   const inputs = page.locator("form input");
   await inputs.nth(0).fill(LOGIN);
-  await inputs.nth(1).fill(PASSWORD);
+  await inputs.nth(1).fill(DOCS_PASSWORD);
   await page.getByRole("button", { name: "Войти" }).click();
   await page.waitForURL("**/admin", { timeout: 30_000 });
   await settle(page, 1200);

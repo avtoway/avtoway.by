@@ -55,7 +55,7 @@ export async function PUT(
 
     let hashedPassword: string | undefined;
     if (typeof body.newPassword === "string" && body.newPassword.length > 0) {
-      if (body.newPassword.length < 6) throw new ValidationError("Минимум 6 символов");
+      if (body.newPassword.length < 10) throw new ValidationError("Минимум 10 символов");
       if (isSelf) {
         // Свой пароль меняем только с подтверждением текущего.
         const auth = await repo.getByLogin(existing.login);
