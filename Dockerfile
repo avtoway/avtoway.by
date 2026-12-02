@@ -11,9 +11,22 @@ COPY prisma.config.ts ./
 RUN npm ci
 
 COPY . .
+
+# Next.js собирает страницы и импортирует серверную конфигурацию, поэтому часть
+# переменных нужна уже на этапе build. Реальные значения передаются из окружения
+# Coolify при запуске контейнера, а здесь достаточно заглушек.
+ARG YOUTUBE_API_KEY=build-placeholder
+ARG YOUTUBE_CHANNEL_ID=build-placeholder
+ARG AUTH_SECRET=build-placeholder
+ARG ENCRYPTION_KEY=0000000000000000000000000000000000000000000000000000000000000000
+
 RUN mkdir -p data \
   && DATABASE_URL=file:./data/build.db npx prisma db push \
-  && DATABASE_URL=file:./data/build.db npm run build
+  && YOUTUBE_API_KEY=$YOUTUBE_API_KEY \
+     YOUTUBE_CHANNEL_ID=$YOUTUBE_CHANNEL_ID \
+     AUTH_SECRET=$AUTH_SECRET \
+     ENCRYPTION_KEY=$ENCRYPTION_KEY \
+     DATABASE_URL=file:./data/build.db npm run build
 
 ENV NODE_ENV=production
 
