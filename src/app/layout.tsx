@@ -30,6 +30,8 @@ export async function generateMetadata(): Promise<Metadata> {
     : "АВТОWAY — автомобильные услуги в Минске и Беларуси.";
   const defaultDescription = settings?.seoDescription?.trim() || fallbackDescription;
   const noindex = settings?.noindex ?? false;
+  // Fallback so social previews always have an image, even when none is set in admin.
+  const ogImage = settings?.ogImage?.trim() || "/og.jpg";
 
   const verification: Metadata["verification"] = {};
   if (settings?.googleVerification) verification.google = settings.googleVerification;
@@ -58,13 +60,13 @@ export async function generateMetadata(): Promise<Metadata> {
       url: "/",
       locale: "ru_RU",
       type: "website",
-      images: settings?.ogImage ? [{ url: settings.ogImage }] : undefined,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: defaultTitle }],
     },
     twitter: {
       card: "summary_large_image",
       title: settings?.seoTitle?.trim() || "АВТОWAY",
       description: defaultDescription,
-      images: settings?.ogImage ? [settings.ogImage] : undefined,
+      images: [ogImage],
     },
   };
 }

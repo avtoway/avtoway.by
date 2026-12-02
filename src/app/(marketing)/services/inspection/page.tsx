@@ -31,7 +31,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const ogImage = settings.ogImage && publicAssetExists(settings.ogImage)
     ? settings.ogImage
-    : "/opengraph-image.jpg";
+    : "/og.jpg";
 
   return {
     title: { absolute: title },

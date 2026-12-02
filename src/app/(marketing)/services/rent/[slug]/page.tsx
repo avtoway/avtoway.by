@@ -56,7 +56,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description =
     car.description ||
     `${car.name}: аренда в Минске и Беларуси. Характеристики, стоимость за сутки и неделю, условия бронирования.`;
-  const image = car.mainPhoto || car.photos?.split(",")[0] || "/opengraph-image.jpg";
+  const image = car.mainPhoto || car.photos?.split(",")[0] || "/og.jpg";
   return {
     title: { absolute: title },
     description,

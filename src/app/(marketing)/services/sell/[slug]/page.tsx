@@ -61,9 +61,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       url: `/services/sell/${car.slug}`,
       type: "website",
-      images: [{ url: car.mainPhoto || "/opengraph-image.jpg", alt: car.title }],
+      images: [{ url: car.mainPhoto || "/og.jpg", alt: car.title }],
     },
-    twitter: { card: "summary_large_image", title, description, images: [car.mainPhoto || "/opengraph-image.jpg"] },
+    twitter: { card: "summary_large_image", title, description, images: [car.mainPhoto || "/og.jpg"] },
   };
 }
 

@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: service.desc,
       url: `/services/${slug}`,
       type: "website",
-      images: [{ url: service.photo || "/opengraph-image.jpg", alt: service.title }],
+      images: [{ url: service.photo || "/og.jpg", alt: service.title }],
     },
   };
 }
